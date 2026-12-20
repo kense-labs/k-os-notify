@@ -1,4 +1,4 @@
-namespace core;
+namespace os_notify_core;
 
 import std;
 

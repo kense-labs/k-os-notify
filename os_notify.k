@@ -1,7 +1,7 @@
 namespace os_notify;
 
 import std;
-import .internal.core;
+import .internal.os_notify_core;
 
 struct NotifyReply {
     ok:                bool = false,
@@ -20,7 +20,7 @@ fn post_notice(daemon_up: bool, dnd: bool, title: const u8[:], urgency: i64) -> 
     if !daemon_up {
         return NotifyReply { ok: false, rc: 1, .. };
     }
-    if title.len == 0 || !core::valid_urgency(urgency) {
+    if title.len == 0 || !os_notify_core::valid_urgency(urgency) {
         return NotifyReply { ok: false, rc: 2, .. };
     }
     if dnd && urgency < 2 {
