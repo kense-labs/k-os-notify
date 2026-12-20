@@ -1,6 +1,6 @@
 # k-os-notify
 
-K1077 · 桌面通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1077 · 桌面通知 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 桌面通知派发器，校验通知服务可用、勿扰模式下仅允许高优先级（critical=2）通知及标题非空。
 
@@ -11,7 +11,7 @@ K1077 · 桌面通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import os_notify;`：
 
 ```sh
-k add kense-labs/k-os-notify --version "^0.1.0"
+k add kense-labs/k-os-notify --version "^0.1.1"
 k lock
 k audit
 ```
