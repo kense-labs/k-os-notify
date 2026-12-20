@@ -10,5 +10,7 @@ fn main() {
     assert(os_notify::notify_diagnostic(sup.rc) == "suppressed by do-not-disturb mode");
 
     assert(!os_notify::post_notice(false, false, "Hi", 1).ok);
+    let e2 = os_notify::post_notice(true, false, "", 1);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
