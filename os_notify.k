@@ -9,14 +9,14 @@ struct NotifyReply {
     delivered_urgency: i64  = 0,
 }
 
-fn notify_diagnostic(rc: i64) -> const u8[:] {
+inline fn notify_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "desktop notification service unavailable"; }
     if rc == 2 { return "empty title or invalid urgency level"; }
     return "suppressed by do-not-disturb mode";
 }
 
-fn post_notice(daemon_up: bool, dnd: bool, title: const u8[:], urgency: i64) -> NotifyReply {
+inline fn post_notice(daemon_up: bool, dnd: bool, title: const u8[:], urgency: i64) -> NotifyReply {
     if !daemon_up {
         return NotifyReply { ok: false, rc: 1, .. };
     }
